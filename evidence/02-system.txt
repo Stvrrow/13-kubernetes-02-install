@@ -1,0 +1,29 @@
+$ kubectl get pods -n kube-system -o wide
+NAME                               READY   STATUS    RESTARTS   AGE     IP              NODE       NOMINATED NODE   READINESS GATES
+coredns-66bc5c9577-krtht           1/1     Running   0          9m20s   10.244.0.2      master-1   <none>           <none>
+coredns-66bc5c9577-mks5n           1/1     Running   0          9m20s   10.244.0.3      master-1   <none>           <none>
+etcd-master-1                      1/1     Running   0          9m27s   192.168.32.10   master-1   <none>           <none>
+kube-apiserver-master-1            1/1     Running   0          9m26s   192.168.32.10   master-1   <none>           <none>
+kube-controller-manager-master-1   1/1     Running   0          9m26s   192.168.32.10   master-1   <none>           <none>
+kube-proxy-b4fcv                   1/1     Running   0          9m10s   192.168.32.11   worker-1   <none>           <none>
+kube-proxy-hxfnc                   1/1     Running   0          9m10s   192.168.32.14   worker-4   <none>           <none>
+kube-proxy-m2jf2                   1/1     Running   0          9m10s   192.168.32.13   worker-3   <none>           <none>
+kube-proxy-n7s7s                   1/1     Running   0          9m20s   192.168.32.10   master-1   <none>           <none>
+kube-proxy-qhmx5                   1/1     Running   0          9m10s   192.168.32.12   worker-2   <none>           <none>
+kube-scheduler-master-1            1/1     Running   0          9m27s   192.168.32.10   master-1   <none>           <none>
+
+$ kubectl get daemonsets -n kube-system
+NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kube-proxy   5         5         5       5            5           kubernetes.io/os=linux   9m26s
+
+$ kubectl get daemonsets -n kube-flannel
+NAME              DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+kube-flannel-ds   5         5         5       5            5           <none>          9m11s
+
+$ kubectl get pods -n kube-flannel -o wide
+NAME                    READY   STATUS    RESTARTS   AGE     IP              NODE       NOMINATED NODE   READINESS GATES
+kube-flannel-ds-fcq2v   1/1     Running   0          9m11s   192.168.32.10   master-1   <none>           <none>
+kube-flannel-ds-nnd54   1/1     Running   0          9m10s   192.168.32.11   worker-1   <none>           <none>
+kube-flannel-ds-qhwn7   1/1     Running   0          9m10s   192.168.32.13   worker-3   <none>           <none>
+kube-flannel-ds-tdptd   1/1     Running   0          9m10s   192.168.32.14   worker-4   <none>           <none>
+kube-flannel-ds-vj67q   1/1     Running   0          9m10s   192.168.32.12   worker-2   <none>           <none>

@@ -1,0 +1,32 @@
+$ kubectl get nodes -o custom-columns=NAME:.metadata.name,OS:.status.nodeInfo.osImage,KERNEL:.status.nodeInfo.kernelVersion,RUNTIME:.status.nodeInfo.containerRuntimeVersion
+NAME       OS                   KERNEL              RUNTIME
+master-1   Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-1   Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-2   Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-3   Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-4   Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+
+$ ssh ubuntu@192.168.32.10 'hostname; systemctl is-active containerd; grep SystemdCgroup /etc/containerd/config.toml; swapon --noheadings'
+master-1
+active
+            SystemdCgroup = true
+
+$ ssh ubuntu@192.168.32.11 'hostname; systemctl is-active containerd; grep SystemdCgroup /etc/containerd/config.toml; swapon --noheadings'
+worker-1
+active
+            SystemdCgroup = true
+
+$ ssh ubuntu@192.168.32.12 'hostname; systemctl is-active containerd; grep SystemdCgroup /etc/containerd/config.toml; swapon --noheadings'
+worker-2
+active
+            SystemdCgroup = true
+
+$ ssh ubuntu@192.168.32.13 'hostname; systemctl is-active containerd; grep SystemdCgroup /etc/containerd/config.toml; swapon --noheadings'
+worker-3
+active
+            SystemdCgroup = true
+
+$ ssh ubuntu@192.168.32.14 'hostname; systemctl is-active containerd; grep SystemdCgroup /etc/containerd/config.toml; swapon --noheadings'
+worker-4
+active
+            SystemdCgroup = true

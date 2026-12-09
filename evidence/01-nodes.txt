@@ -1,0 +1,16 @@
+$ kubectl get nodes -o wide
+NAME       STATUS   ROLES           AGE     VERSION    INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
+master-1   Ready    control-plane   9m26s   v1.34.13   192.168.32.10   <none>        Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-1   Ready    worker          9m8s    v1.34.13   192.168.32.11   <none>        Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-2   Ready    worker          9m8s    v1.34.13   192.168.32.12   <none>        Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-3   Ready    worker          9m8s    v1.34.13   192.168.32.13   <none>        Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+worker-4   Ready    worker          9m8s    v1.34.13   192.168.32.14   <none>        Ubuntu 20.04.6 LTS   5.4.0-216-generic   containerd://1.7.24
+
+$ kubectl cluster-info
+Kubernetes control plane is running at https://192.168.32.10:6443
+CoreDNS is running at https://192.168.32.10:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+$ kubectl get --raw=/readyz
+ok

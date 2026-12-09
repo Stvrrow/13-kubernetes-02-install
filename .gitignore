@@ -1,0 +1,3 @@
+.local/
+.kubeconfig
+__pycache__/

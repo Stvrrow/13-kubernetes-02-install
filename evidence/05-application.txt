@@ -1,0 +1,30 @@
+$ kubectl -n homework-32 get deployment,pods,service -o wide
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES              SELECTOR
+deployment.apps/web   4/4     4            4           8m42s   nginx        nginx:1.28-alpine   app=web
+
+NAME                       READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pod/client                 1/1     Running   0          8m42s   10.244.3.3   worker-1   <none>           <none>
+pod/web-58896f9b78-5lx49   1/1     Running   0          8m42s   10.244.3.2   worker-1   <none>           <none>
+pod/web-58896f9b78-g2966   1/1     Running   0          8m42s   10.244.1.2   worker-3   <none>           <none>
+pod/web-58896f9b78-sv5rv   1/1     Running   0          8m42s   10.244.5.2   worker-2   <none>           <none>
+pod/web-58896f9b78-wtdrc   1/1     Running   0          8m42s   10.244.4.2   worker-4   <none>           <none>
+
+NAME          TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/web   NodePort   10.99.162.41   <none>        80:30080/TCP   8m42s   app=web
+
+$ kubectl -n homework-32 exec client -- nslookup web.homework-32.svc.cluster.local
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+Name:	web.homework-32.svc.cluster.local
+Address: 10.99.162.41
+
+
+
+$ kubectl -n homework-32 exec client -- sh -c 'wget -qO- http://web.homework-32.svc.cluster.local/ | head -6'
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }

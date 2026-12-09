@@ -1,0 +1,27 @@
+$ kubectl -n homework-32 exec client -- sh -c 'printf "worker-1 10.244.3.2: "; wget -qO- http://10.244.3.2/ | grep "<title>"'
+worker-1 10.244.3.2: <title>Welcome to nginx!</title>
+
+$ kubectl -n homework-32 exec client -- sh -c 'printf "worker-2 10.244.5.2: "; wget -qO- http://10.244.5.2/ | grep "<title>"'
+worker-2 10.244.5.2: <title>Welcome to nginx!</title>
+
+$ kubectl -n homework-32 exec client -- sh -c 'printf "worker-3 10.244.1.2: "; wget -qO- http://10.244.1.2/ | grep "<title>"'
+worker-3 10.244.1.2: <title>Welcome to nginx!</title>
+
+$ kubectl -n homework-32 exec client -- sh -c 'printf "worker-4 10.244.4.2: "; wget -qO- http://10.244.4.2/ | grep "<title>"'
+worker-4 10.244.4.2: <title>Welcome to nginx!</title>
+
+$ curl --noproxy '*' -fsS -o /dev/null -w '192.168.32.11:30080 HTTP %{http_code}
+' http://192.168.32.11:30080/
+192.168.32.11:30080 HTTP 200
+
+$ curl --noproxy '*' -fsS -o /dev/null -w '192.168.32.12:30080 HTTP %{http_code}
+' http://192.168.32.12:30080/
+192.168.32.12:30080 HTTP 200
+
+$ curl --noproxy '*' -fsS -o /dev/null -w '192.168.32.13:30080 HTTP %{http_code}
+' http://192.168.32.13:30080/
+192.168.32.13:30080 HTTP 200
+
+$ curl --noproxy '*' -fsS -o /dev/null -w '192.168.32.14:30080 HTTP %{http_code}
+' http://192.168.32.14:30080/
+192.168.32.14:30080 HTTP 200

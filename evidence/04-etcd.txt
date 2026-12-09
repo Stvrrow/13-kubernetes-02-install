@@ -1,0 +1,19 @@
+$ kubectl -n kube-system get pods -l component=etcd -o wide
+NAME            READY   STATUS    RESTARTS   AGE    IP              NODE       NOMINATED NODE   READINESS GATES
+etcd-master-1   1/1     Running   0          9m3s   192.168.32.10   master-1   <none>           <none>
+
+$ kubectl -n kube-system exec etcd-master-1 -- etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/healthcheck-client.crt --key=/etc/kubernetes/pki/etcd/healthcheck-client.key member list --write-out=table
++------------------+---------+----------+----------------------------+----------------------------+------------+
+|        ID        | STATUS  |   NAME   |         PEER ADDRS         |        CLIENT ADDRS        | IS LEARNER |
++------------------+---------+----------+----------------------------+----------------------------+------------+
+| 91eb892c5ee87610 | started | master-1 | https://192.168.32.10:2380 | https://192.168.32.10:2379 |      false |
++------------------+---------+----------+----------------------------+----------------------------+------------+
+
+$ kubectl -n kube-system exec etcd-master-1 -- etcdctl --endpoints=https://127.0.0.1:2379 --cacert=/etc/kubernetes/pki/etcd/ca.crt --cert=/etc/kubernetes/pki/etcd/healthcheck-client.crt --key=/etc/kubernetes/pki/etcd/healthcheck-client.key endpoint health
+https://127.0.0.1:2379 is healthy: successfully committed proposal: took = 4.775812ms
+
+$ ssh ubuntu@192.168.32.10 'ls -1 /etc/kubernetes/manifests'
+etcd.yaml
+kube-apiserver.yaml
+kube-controller-manager.yaml
+kube-scheduler.yaml
